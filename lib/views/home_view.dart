@@ -14,11 +14,10 @@ class HomeView extends StatefulWidget {
   State<HomeView> createState() => _HomeViewState();
 }
 
-class _HomeViewState extends State<HomeView>
-    with SingleTickerProviderStateMixin {
+class _HomeViewState extends State<HomeView> with TickerProviderStateMixin {
   late TabController _tabController;
   double _currentPrice = 1.0;
-
+  bool isVisible = true;
   @override
   void initState() {
     super.initState();
@@ -38,7 +37,6 @@ class _HomeViewState extends State<HomeView>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       appBar: _buildAppBar(context),
       body: SingleChildScrollView(
         child: Padding(
@@ -50,23 +48,29 @@ class _HomeViewState extends State<HomeView>
               const SizedBox(height: 32),
               HomeTabBar(tabController: _tabController),
               const SizedBox(height: 24),
-              _tabController.index == 0
-                  ? FirstTabContent(
-                      currentPrice: _currentPrice,
-                      onPriceChanged: (value) {
-                        setState(() {
-                          _currentPrice = value;
-                        });
-                      },
-                    )
-                  : SecondTabContent(
-                      currentPrice: _currentPrice,
-                      onPriceChanged: (value) {
-                        setState(() {
-                          _currentPrice = value;
-                        });
-                      },
-                    ),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 300),
+                transitionBuilder: (Widget child, Animation<double> animation) {
+                  return FadeTransition(opacity: animation, child: child);
+                },
+                child: _tabController.index == 0
+                    ? FirstTabContent(
+                        currentPrice: _currentPrice,
+                        onPriceChanged: (value) {
+                          setState(() {
+                            _currentPrice = value;
+                          });
+                        },
+                      )
+                    : SecondTabContent(
+                        currentPrice: _currentPrice,
+                        onPriceChanged: (value) {
+                          setState(() {
+                            _currentPrice = value;
+                          });
+                        },
+                      ),
+              ),
             ],
           ),
         ),

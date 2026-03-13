@@ -53,24 +53,35 @@ class PriceSlider extends StatelessWidget {
                 ),
         ),
 
-        SliderTheme(
-          data: SliderTheme.of(context).copyWith(
-            trackHeight: isDetailed ? 6 : 4,
-            thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
-            activeTrackColor: AppColors.primaryBlue,
-            inactiveTrackColor: AppColors.slate300,
-            thumbColor: Colors.white,
-            overlayColor: AppColors.primaryBlue.withOpacity(0.1),
+        const SizedBox(height: 16),
 
-            showValueIndicator: ShowValueIndicator.never,
-          ),
-          child: Slider(
-            value: currentPrice,
-            min: 1,
-            max: 10000,
-            onChanged: onChanged,
-          ),
+      
+        TweenAnimationBuilder<double>(
+          tween: Tween<double>(begin: 1, end: currentPrice),
+          duration: const Duration(milliseconds: 400),
+          curve: Curves.easeInOut,
+          builder: (context, value, child) {
+            return SliderTheme(
+              data: SliderTheme.of(context).copyWith(
+                trackHeight: isDetailed ? 6 : 4,
+                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
+                activeTrackColor: AppColors.primaryBlue,
+                inactiveTrackColor: AppColors.slate300,
+                thumbColor: Colors.white,
+                overlayColor: AppColors.primaryBlue.withOpacity(0.1),
+                showValueIndicator: ShowValueIndicator.never,
+              ),
+              child: Slider(
+                value: value,
+                min: 1,
+                max: 10000,
+                onChanged: onChanged,
+              ),
+            );
+          },
         ),
+
+        const SizedBox(height: 4),
 
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4.0),
